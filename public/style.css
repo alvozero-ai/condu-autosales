@@ -406,3 +406,10 @@ footer p{font-size:12px;letter-spacing:.12em;margin-top:6px}
 @media (max-width:420px){.grid-cars{grid-template-columns:1fr}.card .pr-o{font-size:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.card{opacity:1;transform:none}}
 #ai h2{font-size:clamp(40px,4.6vw,76px)}
+
+.h-edge{position:absolute;inset:0;border:1px solid rgba(243,211,138,.45);border-radius:28px;opacity:0;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 40px 120px -20px rgba(0,0,0,.9)}
+.h-car{z-index:3}.h-glow{z-index:4}
+.h-flash{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;--r:10%;--r:20px;background:radial-gradient(circle at var(--x1) var(--y1),#fff 0,#fffaf0 calc(var(--r)*.4),rgba(255,226,163,.85) calc(var(--r)*.7),rgba(243,211,138,0) var(--r)),radial-gradient(circle at var(--x2) var(--y2),#fff 0,#fffaf0 calc(var(--r)*.3),rgba(255,226,163,.7) calc(var(--r)*.6),rgba(243,211,138,0) var(--r))}
+.h-glow{transition:none;width:9%}
+
+.h-flare{z-index:7;height:3px;background:linear-gradient(90deg,transparent,rgba(160,210,255,.0) 10%,rgba(200,230,255,.9) 50%,rgba(160,210,255,0) 90%,transparent);filter:blur(1.5px)}
