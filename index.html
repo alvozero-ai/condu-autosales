@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Condu Auto Sales | Pre-Owned Cars in Kissimmee, FL</title>
+<meta name="description" content="Quality pre-owned cars, SUVs and trucks in Kissimmee, FL. Browse the live inventory, get pre-qualified with no impact on your credit score and schedule a test drive at Condu Auto Sales.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000612">
+<link rel="canonical" href="https://www.conduautosales.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Condu Auto Sales | Kissimmee, FL">
+<meta property="og:description" content="Pre-owned cars, SUVs and trucks with financing options. 1040 American Way, Kissimmee, FL.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/brand/favicon.png">
+<link rel="apple-touch-icon" href="img/brand/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoDealer","name":"Condu Auto Sales LLC","url":"https://www.conduautosales.com/","telephone":"+1-407-360-0617","email":"conduautosales@gmail.com","image":"img/brand/logo.png","address":{"@type":"PostalAddress","streetAddress":"1040 American Way","addressLocality":"Kissimmee","addressRegion":"FL","postalCode":"34741","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"17:00"}],"knowsLanguage":["en","es","pt"]}
+</script>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-in">
+    <img src="img/brand/logo-s.webp" alt="" class="boot-logo">
+    <div class="boot-bar"><i></i></div>
+    <div class="boot-txt mono"><span data-i="boot">INITIALIZING SHOWROOM</span> · <b id="bootN">00</b> <span data-i="vehicles">VEHICLES</span></div>
+  </div>
+</div>
+
+<div id="cursor" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header id="nav">
+  <a href="#top" class="brand" aria-label="Condu Auto Sales"><img src="img/brand/logo-s.webp" alt="Condu Auto Sales"></a>
+  <nav class="links">
+    <a href="#inventory" data-i="nInv">Inventory</a>
+    <a href="#ai" data-i="nAi">Condu AI</a>
+    <a href="#finance" data-i="nFin">Financing</a>
+    <a href="#visit" data-i="nVisit">Visit</a>
+  </nav>
+  <div class="nav-r">
+    <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="pt">PT</button></div>
+    <a class="btn gold sm" href="tel:+14073600617"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>(407) 360-0617</span></a>
+    <button class="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO / SHOWROOM -->
+<section id="hero" aria-label="Showroom">
+  <canvas id="dust"></canvas>
+  <div class="beam b1"></div><div class="beam b2"></div>
+  <div class="floor"><div class="grid"></div></div>
+  <div class="ghost" id="ghost">EXPLORER</div>
+
+  <div class="hero-copy">
+    <div class="tag mono"><span class="dot"></span> <span data-i="heroTag">LIVE INVENTORY · KISSIMMEE, FL</span></div>
+    <h1><span data-i="h1a">Drive home</span><br><em data-i="h1b">something extraordinary.</em></h1>
+    <p data-i="heroP">Hand-picked pre-owned cars, SUVs and trucks. Real photos, real prices, financing for every story.</p>
+    <div class="cta">
+      <a href="#inventory" class="btn gold"><span data-i="ctaInv">Explore inventory</span> <b class="mono" id="heroCount">38</b></a>
+      <a href="https://www.conduautosales.com/get-pre-qualified/" target="_blank" rel="noopener" class="btn ghost-b" data-i="ctaPre">Get pre-qualified</a>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="spot"></div>
+    <div class="car-wrap" id="carWrap">
+      <img id="heroCar" alt="" src="" width="1200" height="600">
+      <div class="shadow"></div>
+    </div>
+    <div class="scan" id="scan"></div>
+    <svg class="hud-lines" id="hudLines" viewBox="0 0 1000 560" preserveAspectRatio="none"></svg>
+    <div class="hud" id="hud"></div>
+  </div>
+
+  <div class="hero-info" id="heroInfo">
+    <div class="mono small dim" id="hiIdx">01 / 08</div>
+    <div class="hi-name" id="hiName">2024 Ford Explorer</div>
+    <div class="hi-price" id="hiPrice">$29,500</div>
+    <button class="btn line sm" id="hiOpen" data-i="viewCar">View this car</button>
+  </div>
+  <div class="hero-ctrl">
+    <button class="arrow" id="prevCar" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="rail" id="rail"></div>
+    <button class="arrow" id="nextCar" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="scroll-hint mono"><span data-i="scroll">SCROLL</span><i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="mq-in" id="mq"></div></div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat"><b class="count" data-to="38" id="stCars">0</b><span data-i="st1">vehicles in stock</span></div>
+  <div class="stat"><b>$<span class="count" data-to="5999" id="stFrom">0</span></b><span data-i="st2">starting price</span></div>
+  <div class="stat"><b class="count" data-to="9" id="stMakes">0</b><span data-i="st3">brands on the lot</span></div>
+  <div class="stat"><b>3</b><span data-i="st4">languages spoken: EN · ES · PT</span></div>
+</section>
+
+<!-- LINEUP (scroll cinema) -->
+<section id="lineup" aria-label="Lineup">
+  <div class="lu-sticky">
+    <div class="lu-bg mono" aria-hidden="true">THE LINEUP</div>
+    <div class="lu-head"><div class="kicker mono">// <span data-i="luK">THE LINEUP</span></div><h2><span id="luN">38</span> <span data-i="luH">vehicles. One lot.</span></h2></div>
+    <div class="lu-track" id="luTrack"></div>
+    <div class="lu-floor"></div>
+    <div class="lu-prog"><i id="luBar"></i></div>
+  </div>
+</section>
+
+<!-- CONDU AI -->
+<section id="ai" class="sec">
+  <div class="sec-head reveal">
+    <div class="kicker mono">// CONDU AI</div>
+    <h2 data-i="aiH">Your personal car concierge.</h2>
+    <p data-i="aiP">Tell it what you need in your own words. It searches every car on the lot in real time.</p>
+  </div>
+  <div class="term reveal" id="term">
+    <div class="term-top"><i></i><i></i><i></i><span class="mono">condu.ai — <span data-i="online">online</span></span><span class="pulse"></span></div>
+    <div class="term-body" id="aiLog"></div>
+    <form class="term-in" id="aiForm" autocomplete="off">
+      <span class="mono gold-t">›</span>
+      <input id="aiInput" maxlength="200" aria-label="Ask Condu AI">
+      <button class="btn gold sm" type="submit" data-i="ask">Ask</button>
+    </form>
+    <div class="chips" id="aiChips"></div>
+  </div>
+</section>
+
+<!-- INVENTORY -->
+<section id="inventory" class="sec">
+  <div class="sec-head reveal">
+    <div class="kicker mono">// <span data-i="invK">LIVE INVENTORY</span></div>
+    <h2 data-i="invH">Find the one.</h2>
+  </div>
+  <div class="filters" id="filters">
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" data-ph="searchPh" placeholder="Search make, model, color…"></div>
+    <div class="fchips" id="fBody"></div>
+    <select id="fMake" aria-label="Make"></select>
+    <label class="range"><span class="mono"><span data-i="maxP">Max</span> <b id="fPriceV">$30,000</b></span><input type="range" id="fPrice" min="5000" max="30000" step="500" value="30000"></label>
+    <select id="fSort" aria-label="Sort"></select>
+  </div>
+  <div class="inv-meta mono"><b id="invN">38</b> <span data-i="results">vehicles</span> <button id="fReset" class="link" data-i="reset">Reset filters</button></div>
+  <div class="grid-cars" id="cars"></div>
+</section>
+
+<!-- FINANCE -->
+<section id="finance" class="sec fin">
+  <div class="fin-l reveal">
+    <div class="kicker mono">// <span data-i="finK">FINANCING</span></div>
+    <h2 data-i="finH">Approved for the road ahead.</h2>
+    <p data-i="finP">Wide range of financing options. Get pre-qualified online in minutes. No impact on your credit score and no SSN required to pre-qualify.</p>
+    <ol class="steps">
+      <li><b>01</b><span data-i="fs1">Pre-qualify online in minutes</span></li>
+      <li><b>02</b><span data-i="fs2">Pick your car and take a test drive</span></li>
+      <li><b>03</b><span data-i="fs3">Sign, get the keys, drive home</span></li>
+    </ol>
+    <div class="cta">
+      <a class="btn gold" href="https://www.conduautosales.com/get-pre-qualified/" target="_blank" rel="noopener" data-i="ctaPre">Get pre-qualified</a>
+      <a class="btn ghost-b" href="https://www.conduautosales.com/apply-online/" target="_blank" rel="noopener" data-i="apply">Full credit application</a>
+    </div>
+  </div>
+  <div class="calc reveal" id="calc">
+    <div class="calc-top mono"><span data-i="calcT">PAYMENT ESTIMATOR</span></div>
+    <div class="pay"><span>$</span><b id="cPay">0</b><small data-i="mo">/mo</small></div>
+    <label><span data-i="cPrice">Vehicle price</span><b id="cPriceV"></b><input type="range" id="cPrice" min="5000" max="35000" step="500" value="20000"></label>
+    <label><span data-i="cDown">Down payment</span><b id="cDownV"></b><input type="range" id="cDown" min="0" max="10000" step="250" value="2000"></label>
+    <label><span data-i="cTerm">Term</span><b id="cTermV"></b><input type="range" id="cTerm" min="24" max="72" step="12" value="60"></label>
+    <label><span>APR</span><b id="cAprV"></b><input type="range" id="cApr" min="3" max="24" step="0.5" value="9.5"></label>
+    <p class="fine" data-i="calcFine">Estimate for illustration only. Excludes taxes, title, registration and fees. Final terms depend on credit approval.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec why">
+  <div class="sec-head reveal"><div class="kicker mono">// <span data-i="whyK">WHY CONDU</span></div><h2 data-i="whyH">Built around you.</h2></div>
+  <div class="why-g">
+    <div class="wc reveal"><svg viewBox="0 0 24 24"><path d="M3 13l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v5h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3z"/></svg><h3 data-i="w1h">Real cars, real photos</h3><p data-i="w1p">Every vehicle photographed on our lot, every angle. What you see is what you drive.</p></div>
+    <div class="wc reveal"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><h3 data-i="w2h">Financing for every story</h3><p data-i="w2p">A wide variety of financing options and a team that works to get you approved.</p></div>
+    <div class="wc reveal"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><h3 data-i="w3h">We speak your language</h3><p data-i="w3p">English, Español, Português. Talk to us the way you feel at home.</p></div>
+    <div class="wc reveal"><svg viewBox="0 0 24 24"><path d="M2 15h12V6H2zM14 9h4l4 4v2h-8M6 18a2 2 0 1 0 0-.1M18 18a2 2 0 1 0 0-.1"/></svg><h3 data-i="w4h">Delivered anywhere in the USA</h3><p data-i="w4p">Out of state? Our sister company CONDU Auto Transport ships your car door to door.</p><a href="https://conduautotransport.com" target="_blank" rel="noopener" class="link">conduautotransport.com →</a></div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="sec visit">
+  <div class="v-info reveal">
+    <div class="kicker mono">// <span data-i="visK">VISIT THE LOT</span></div>
+    <h2 data-i="visH">Come see it in person.</h2>
+    <div class="open mono" id="openNow"></div>
+    <p class="addr">1040 American Way<br>Kissimmee, FL 34741</p>
+    <table class="hours mono">
+      <tr><td data-i="d1">Mon – Fri</td><td>9:30 AM – 6:30 PM</td></tr>
+      <tr><td data-i="d2">Saturday</td><td>10:00 AM – 5:00 PM</td></tr>
+      <tr><td data-i="d3">Sunday</td><td data-i="closed">Closed</td></tr>
+    </table>
+    <div class="cta">
+      <a class="btn gold" href="https://maps.app.goo.gl/mDhr1Sw4wPP571aw9" target="_blank" rel="noopener" data-i="dir">Get directions</a>
+      <a class="btn ghost-b" href="tel:+14073600617">(407) 360-0617</a>
+    </div>
+    <p class="contacts mono"><span data-i="office">Office</span> <a href="tel:+16892809592">(689) 280-9592</a> · <a href="mailto:conduautosales@gmail.com">conduautosales@gmail.com</a></p>
+  </div>
+  <div class="map reveal"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=1040%20American%20Way%2C%20Kissimmee%2C%20FL%2034741&z=15&output=embed"></iframe></div>
+</section>
+
+</main>
+
+<footer>
+  <img src="img/brand/logo-s.webp" alt="Condu Auto Sales" class="f-logo">
+  <p class="mono dim">© <span id="yr"></span> Condu Auto Sales LLC · 1040 American Way, Kissimmee, FL 34741</p>
+  <p class="mono dim small"><span data-i="upd">Inventory updated</span> <span id="upd"></span></p>
+</footer>
+
+<!-- DETAIL -->
+<div id="detail" class="ov" role="dialog" aria-modal="true" aria-label="Vehicle">
+  <div class="d-in">
+    <button class="x" id="dClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="d-gal">
+      <div class="d-main" id="dMain"><img id="dBg" alt="" aria-hidden="true"><img id="dImg" alt=""><button class="arrow l" id="gPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow r" id="gNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="g-n mono" id="gN"></span></div>
+      <div class="d-thumbs" id="dThumbs"></div>
+    </div>
+    <div class="d-side">
+      <div class="mono dim small" id="dStock"></div>
+      <h3 id="dTitle"></h3>
+      <div class="d-trim" id="dTrim"></div>
+      <div class="d-price"><b id="dPrice"></b><span class="mono dim" id="dEst"></span></div>
+      <div class="specs" id="dSpecs"></div>
+      <div class="d-cta">
+        <a class="btn gold" id="dCall" href="tel:+14073600617" data-i="call">Call now</a>
+        <a class="btn ghost-b" id="dTest" data-i="test">Schedule test drive</a>
+        <a class="btn ghost-b" href="https://www.conduautosales.com/get-pre-qualified/" target="_blank" rel="noopener" data-i="ctaPre">Get pre-qualified</a>
+        <button class="btn line" id="dShare" data-i="share">Share</button>
+        <button class="btn line" id="dCmp" data-i="cmpAdd">Compare</button>
+      </div>
+      <a class="ship" href="https://conduautotransport.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 15h12V6H2zM14 9h4l4 4v2h-8M6 18a2 2 0 1 0 0-.1M18 18a2 2 0 1 0 0-.1"/></svg><span data-i="shipT">Live out of state? We ship it to your door with CONDU Auto Transport.</span></a>
+      <div class="sim"><div class="mono dim small" data-i="similar">SIMILAR VEHICLES</div><div id="dSim"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARE -->
+<div id="cmpBar"><span class="mono"><b id="cmpN">0</b> <span data-i="cmpSel">selected</span></span><button class="btn gold sm" id="cmpOpen" data-i="cmpGo">Compare</button><button class="link" id="cmpClear" data-i="clear">Clear</button></div>
+<div id="cmp" class="ov"><div class="c-in"><button class="x" id="cmpClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h3 data-i="cmpH">Side by side</h3><div id="cmpT"></div></div></div>
+
+<!-- FLOATING AI -->
+<button id="fab" aria-label="Condu AI"><span class="fab-ring"></span><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg><b class="mono">AI</b></button>
+
+<div id="toast"></div>
+
+<script src="estoque.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
