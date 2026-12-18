@@ -3,11 +3,12 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const INV=(window.ESTOQUE||[]).map(c=>({...c,name:`${c.y} ${c.mk} ${c.md}`}));
 const PHONE='+14073600617', PRE='https://www.conduautosales.com/get-pre-qualified/';
-const FEAT=['FOR5608','LEX1873','JEE7493','TOY0938','HON4500','TOY5201','HON6061','TOY9274'].map(id=>INV.find(c=>c.id===id&&c.cut)).filter(Boolean);
+const FEAT=Object.keys(window.HERO||{}).map(id=>INV.find(c=>c.id===id)).filter(Boolean);
+const ph0=c=>c.n?`img/g/${c.id}/00.webp`:'';
 
 /* ---------- i18n ---------- */
 const T={
-en:{luK:'THE LINEUP',luH:'vehicles. One lot.',boot:'INITIALIZING SHOWROOM',vehicles:'VEHICLES',nInv:'Inventory',nAi:'Condu AI',nFin:'Financing',nVisit:'Visit',heroTag:'LIVE INVENTORY · KISSIMMEE, FL',h1a:'Drive home',h1b:'something extraordinary.',heroP:'Hand-picked pre-owned cars, SUVs and trucks. Real photos, real prices, financing for every story.',ctaInv:'Explore inventory',ctaPre:'Get pre-qualified',viewCar:'View this car',scroll:'SCROLL',st1:'vehicles in stock',st2:'starting price',st3:'brands on the lot',st4:'languages spoken: EN · ES · PT',aiH:'Your personal car concierge.',aiP:'Tell it what you need in your own words. It searches every car on the lot in real time.',online:'online',ask:'Ask',invK:'LIVE INVENTORY',invH:'Find the one.',searchPh:'Search make, model, color…',maxP:'Max',results:'vehicles',reset:'Reset filters',finK:'FINANCING',finH:'Approved for the road ahead.',finP:'Wide range of financing options. Get pre-qualified online in minutes. No impact on your credit score and no SSN required to pre-qualify.',fs1:'Pre-qualify online in minutes',fs2:'Pick your car and take a test drive',fs3:'Sign, get the keys, drive home',apply:'Full credit application',calcT:'PAYMENT ESTIMATOR',mo:'/mo',cPrice:'Vehicle price',cDown:'Down payment',cTerm:'Term',calcFine:'Estimate for illustration only. Excludes taxes, title, registration and fees. Final terms depend on credit approval.',whyK:'WHY CONDU',whyH:'Built around you.',w1h:'Real cars, real photos',w1p:'Every vehicle photographed from every angle. What you see is what you drive.',w2h:'Financing for every story',w2p:'A wide variety of financing options to help you get the car you want at the price you deserve.',w3h:'We speak your language',w3p:'English, Español, Português. Talk to us the way you feel at home.',w4h:'Delivered anywhere in the USA',w4p:'Out of state? Our sister company CONDU Auto Transport ships your car door to door.',visK:'VISIT THE LOT',visH:'Come see it in person.',d1:'Mon – Fri',d2:'Saturday',d3:'Sunday',closed:'Closed',dir:'Get directions',office:'Office',upd:'Inventory updated',call:'Call now',test:'Schedule test drive',share:'Share',cmpAdd:'Compare',cmpRem:'Remove from compare',shipT:'Live out of state? We ship it to your door with CONDU Auto Transport.',similar:'SIMILAR VEHICLES',cmpSel:'selected',cmpGo:'Compare',clear:'Clear',cmpH:'Side by side',
+en:{heroTag:'AUTO SALES · KISSIMMEE, FLORIDA',heroAbout:'Condu Auto Sales is a <u>pre-owned</u> dealership in <u>Kissimmee, Florida</u>. Real cars, real photos and <u>financing</u> for every story. <u>Hablamos español</u>, falamos português.',scroll:'Scroll to enter the lot',pick:'Choose your way',pickS:'TAP ONE OF THE HEADLIGHTS',pBuy:'BUY',pFin:'FINANCE',luK:'THE LINEUP',luH:'vehicles. One lot.',boot:'INITIALIZING SHOWROOM',vehicles:'VEHICLES',nInv:'Inventory',nAi:'Condu AI',nFin:'Financing',nVisit:'Visit',h1a:'Drive home',h1b:'something extraordinary.',heroP:'Hand-picked pre-owned cars, SUVs and trucks. Real photos, real prices, financing for every story.',ctaInv:'Explore inventory',ctaPre:'Get pre-qualified',viewCar:'View this car',st1:'vehicles in stock',st2:'starting price',st3:'brands on the lot',st4:'languages spoken: EN · ES · PT',aiH:'Your personal car concierge.',aiP:'Tell it what you need in your own words. It searches every car on the lot in real time.',online:'online',ask:'Ask',invK:'LIVE INVENTORY',invH:'Find the one.',searchPh:'Search make, model, color…',maxP:'Max',results:'vehicles',reset:'Reset filters',finK:'FINANCING',finH:'Approved for the road ahead.',finP:'Wide range of financing options. Get pre-qualified online in minutes. No impact on your credit score and no SSN required to pre-qualify.',fs1:'Pre-qualify online in minutes',fs2:'Pick your car and take a test drive',fs3:'Sign, get the keys, drive home',apply:'Full credit application',calcT:'PAYMENT ESTIMATOR',mo:'/mo',cPrice:'Vehicle price',cDown:'Down payment',cTerm:'Term',calcFine:'Estimate for illustration only. Excludes taxes, title, registration and fees. Final terms depend on credit approval.',whyK:'WHY CONDU',whyH:'Built around you.',w1h:'Real cars, real photos',w1p:'Every vehicle photographed from every angle. What you see is what you drive.',w2h:'Financing for every story',w2p:'A wide variety of financing options to help you get the car you want at the price you deserve.',w3h:'We speak your language',w3p:'English, Español, Português. Talk to us the way you feel at home.',w4h:'Delivered anywhere in the USA',w4p:'Out of state? Our sister company CONDU Auto Transport ships your car door to door.',visK:'VISIT THE LOT',visH:'Come see it in person.',d1:'Mon – Fri',d2:'Saturday',d3:'Sunday',closed:'Closed',dir:'Get directions',office:'Office',upd:'Inventory updated',call:'Call now',test:'Schedule test drive',share:'Share',cmpAdd:'Compare',cmpRem:'Remove from compare',shipT:'Live out of state? We ship it to your door with CONDU Auto Transport.',similar:'SIMILAR VEHICLES',cmpSel:'selected',cmpGo:'Compare',clear:'Clear',cmpH:'Side by side',
  all:'All',SUV:'SUV',SEDAN:'Sedan',HATCHBACK:'Hatchback',PICKUP:'Truck',allMakes:'All makes',sRec:'Featured',sPa:'Price: low to high',sPd:'Price: high to low',sY:'Newest first',sM:'Lowest miles',noRes:'No vehicles match. Try widening the filters.',callP:'Call for price',est:'est.',noPh:'PHOTOS COMING SOON',
  spY:'YEAR',spM:'MILEAGE',spE:'ENGINE',spT:'TRANSMISSION',spD:'DRIVETRAIN',spX:'EXTERIOR',spI:'INTERIOR',spF:'FUEL',spV:'VIN',spS:'STOCK #',spP:'PRICE',spEP:'EST. PAYMENT',spDr:'DOORS',
  open:'Open now',closedNow:'Closed now',opens:'opens',closes:'closes',
@@ -26,7 +27,7 @@ en:{luK:'THE LINEUP',luH:'vehicles. One lot.',boot:'INITIALIZING SHOWROOM',vehic
  aDir:'Directions',aCall:'Call',aText:'Text us',aPre:'Pre-qualify',aShip:'CONDU Auto Transport',aInv:'Show all',
  smsTxt:c=>`Hi Condu Auto Sales! I'd like to schedule a test drive for the ${c.name} (stock ${c.id}).`,smsGen:"Hi Condu Auto Sales! I'd like to schedule a test drive.",
  copied:'Link copied',max3:'You can compare up to 3 vehicles'},
-es:{luK:'LA ALINEACIÓN',luH:'vehículos. Un solo lote.',boot:'INICIANDO SHOWROOM',vehicles:'VEHÍCULOS',nInv:'Inventario',nAi:'Condu AI',nFin:'Financiamiento',nVisit:'Visítanos',heroTag:'INVENTARIO EN VIVO · KISSIMMEE, FL',h1a:'Llévate a casa',h1b:'algo extraordinario.',heroP:'Autos, SUVs y camionetas usados seleccionados a mano. Fotos reales, precios reales, financiamiento para cada historia.',ctaInv:'Ver inventario',ctaPre:'Precalifícate',viewCar:'Ver este auto',scroll:'DESLIZA',st1:'vehículos en inventario',st2:'precio desde',st3:'marcas en el lote',st4:'idiomas: EN · ES · PT',aiH:'Tu asesor personal de autos.',aiP:'Dile lo que necesitas con tus propias palabras. Busca en todo el lote en tiempo real.',online:'en línea',ask:'Preguntar',invK:'INVENTARIO EN VIVO',invH:'Encuentra el tuyo.',searchPh:'Busca marca, modelo, color…',maxP:'Máx',results:'vehículos',reset:'Limpiar filtros',finK:'FINANCIAMIENTO',finH:'Aprobado para el camino.',finP:'Amplia variedad de opciones de financiamiento. Precalifícate en línea en minutos, sin afectar tu crédito y sin necesidad de SSN.',fs1:'Precalifícate en línea en minutos',fs2:'Elige tu auto y haz una prueba de manejo',fs3:'Firma, recibe las llaves y maneja a casa',apply:'Solicitud de crédito completa',calcT:'ESTIMADOR DE PAGO',mo:'/mes',cPrice:'Precio del vehículo',cDown:'Pago inicial',cTerm:'Plazo',calcFine:'Estimado solo ilustrativo. No incluye impuestos, título, registro ni cargos. Los términos finales dependen de la aprobación de crédito.',whyK:'POR QUÉ CONDU',whyH:'Pensado para ti.',w1h:'Autos reales, fotos reales',w1p:'Cada vehículo fotografiado desde todos los ángulos. Lo que ves es lo que manejas.',w2h:'Financiamiento para cada historia',w2p:'Una gran variedad de opciones de financiamiento para que tengas el auto que quieres al precio que mereces.',w3h:'Hablamos tu idioma',w3p:'English, Español, Português. Habla con nosotros como en casa.',w4h:'Entrega en todo EE. UU.',w4p:'¿Vives en otro estado? Nuestra empresa hermana CONDU Auto Transport envía tu auto puerta a puerta.',visK:'VISITA EL LOTE',visH:'Ven a verlo en persona.',d1:'Lun – Vie',d2:'Sábado',d3:'Domingo',closed:'Cerrado',dir:'Cómo llegar',office:'Oficina',upd:'Inventario actualizado',call:'Llamar ahora',test:'Agendar prueba de manejo',share:'Compartir',cmpAdd:'Comparar',cmpRem:'Quitar de comparar',shipT:'¿Vives en otro estado? Te lo enviamos a tu puerta con CONDU Auto Transport.',similar:'VEHÍCULOS SIMILARES',cmpSel:'seleccionados',cmpGo:'Comparar',clear:'Limpiar',cmpH:'Lado a lado',
+es:{heroTag:'AUTO SALES · KISSIMMEE, FLORIDA',heroAbout:'Condu Auto Sales es un concesionario de <u>autos usados</u> en <u>Kissimmee, Florida</u>. Autos reales, fotos reales y <u>financiamiento</u> para cada historia. <u>We speak English</u>, falamos português.',scroll:'Desliza para entrar al lote',pick:'Elige tu camino',pickS:'TOCA UNO DE LOS FAROS',pBuy:'COMPRAR',pFin:'FINANCIAR',luK:'LA ALINEACIÓN',luH:'vehículos. Un solo lote.',boot:'INICIANDO SHOWROOM',vehicles:'VEHÍCULOS',nInv:'Inventario',nAi:'Condu AI',nFin:'Financiamiento',nVisit:'Visítanos',h1a:'Llévate a casa',h1b:'algo extraordinario.',heroP:'Autos, SUVs y camionetas usados seleccionados a mano. Fotos reales, precios reales, financiamiento para cada historia.',ctaInv:'Ver inventario',ctaPre:'Precalifícate',viewCar:'Ver este auto',st1:'vehículos en inventario',st2:'precio desde',st3:'marcas en el lote',st4:'idiomas: EN · ES · PT',aiH:'Tu asesor personal de autos.',aiP:'Dile lo que necesitas con tus propias palabras. Busca en todo el lote en tiempo real.',online:'en línea',ask:'Preguntar',invK:'INVENTARIO EN VIVO',invH:'Encuentra el tuyo.',searchPh:'Busca marca, modelo, color…',maxP:'Máx',results:'vehículos',reset:'Limpiar filtros',finK:'FINANCIAMIENTO',finH:'Aprobado para el camino.',finP:'Amplia variedad de opciones de financiamiento. Precalifícate en línea en minutos, sin afectar tu crédito y sin necesidad de SSN.',fs1:'Precalifícate en línea en minutos',fs2:'Elige tu auto y haz una prueba de manejo',fs3:'Firma, recibe las llaves y maneja a casa',apply:'Solicitud de crédito completa',calcT:'ESTIMADOR DE PAGO',mo:'/mes',cPrice:'Precio del vehículo',cDown:'Pago inicial',cTerm:'Plazo',calcFine:'Estimado solo ilustrativo. No incluye impuestos, título, registro ni cargos. Los términos finales dependen de la aprobación de crédito.',whyK:'POR QUÉ CONDU',whyH:'Pensado para ti.',w1h:'Autos reales, fotos reales',w1p:'Cada vehículo fotografiado desde todos los ángulos. Lo que ves es lo que manejas.',w2h:'Financiamiento para cada historia',w2p:'Una gran variedad de opciones de financiamiento para que tengas el auto que quieres al precio que mereces.',w3h:'Hablamos tu idioma',w3p:'English, Español, Português. Habla con nosotros como en casa.',w4h:'Entrega en todo EE. UU.',w4p:'¿Vives en otro estado? Nuestra empresa hermana CONDU Auto Transport envía tu auto puerta a puerta.',visK:'VISITA EL LOTE',visH:'Ven a verlo en persona.',d1:'Lun – Vie',d2:'Sábado',d3:'Domingo',closed:'Cerrado',dir:'Cómo llegar',office:'Oficina',upd:'Inventario actualizado',call:'Llamar ahora',test:'Agendar prueba de manejo',share:'Compartir',cmpAdd:'Comparar',cmpRem:'Quitar de comparar',shipT:'¿Vives en otro estado? Te lo enviamos a tu puerta con CONDU Auto Transport.',similar:'VEHÍCULOS SIMILARES',cmpSel:'seleccionados',cmpGo:'Comparar',clear:'Limpiar',cmpH:'Lado a lado',
  all:'Todos',SUV:'SUV',SEDAN:'Sedán',HATCHBACK:'Hatchback',PICKUP:'Camioneta',allMakes:'Todas las marcas',sRec:'Destacados',sPa:'Precio: menor a mayor',sPd:'Precio: mayor a menor',sY:'Más nuevos',sM:'Menos millas',noRes:'Ningún vehículo coincide. Amplía los filtros.',callP:'Llama para precio',est:'aprox.',noPh:'FOTOS PRÓXIMAMENTE',
  spY:'AÑO',spM:'MILLAJE',spE:'MOTOR',spT:'TRANSMISIÓN',spD:'TRACCIÓN',spX:'EXTERIOR',spI:'INTERIOR',spF:'COMBUSTIBLE',spV:'VIN',spS:'INVENTARIO #',spP:'PRECIO',spEP:'PAGO APROX.',spDr:'PUERTAS',
  open:'Abierto ahora',closedNow:'Cerrado ahora',opens:'abre',closes:'cierra',
@@ -45,7 +46,7 @@ es:{luK:'LA ALINEACIÓN',luH:'vehículos. Un solo lote.',boot:'INICIANDO SHOWROO
  aDir:'Cómo llegar',aCall:'Llamar',aText:'Enviar mensaje',aPre:'Precalificarme',aShip:'CONDU Auto Transport',aInv:'Ver todo',
  smsTxt:c=>`¡Hola Condu Auto Sales! Quiero agendar una prueba de manejo del ${c.name} (inventario ${c.id}).`,smsGen:'¡Hola Condu Auto Sales! Quiero agendar una prueba de manejo.',
  copied:'Enlace copiado',max3:'Puedes comparar hasta 3 vehículos'},
-pt:{luK:'O DESFILE',luH:'veículos. Um só pátio.',boot:'INICIANDO SHOWROOM',vehicles:'VEÍCULOS',nInv:'Estoque',nAi:'Condu AI',nFin:'Financiamento',nVisit:'Visite',heroTag:'ESTOQUE AO VIVO · KISSIMMEE, FL',h1a:'Leve para casa',h1b:'algo extraordinário.',heroP:'Carros, SUVs e picapes seminovos escolhidos a dedo. Fotos reais, preços reais, financiamento para cada história.',ctaInv:'Ver estoque',ctaPre:'Pré-aprovação',viewCar:'Ver este carro',scroll:'ROLE',st1:'veículos em estoque',st2:'a partir de',st3:'marcas no pátio',st4:'idiomas: EN · ES · PT',aiH:'Seu consultor pessoal de carros.',aiP:'Diga o que você precisa com suas palavras. Ele procura em todo o pátio em tempo real.',online:'online',ask:'Perguntar',invK:'ESTOQUE AO VIVO',invH:'Encontre o seu.',searchPh:'Busque marca, modelo, cor…',maxP:'Até',results:'veículos',reset:'Limpar filtros',finK:'FINANCIAMENTO',finH:'Aprovado para a estrada.',finP:'Grande variedade de opções de financiamento. Faça a pré-aprovação online em minutos, sem afetar seu crédito e sem precisar de SSN.',fs1:'Pré-aprovação online em minutos',fs2:'Escolha o carro e faça o test drive',fs3:'Assine, pegue a chave e vá para casa',apply:'Ficha de crédito completa',calcT:'SIMULADOR DE PARCELA',mo:'/mês',cPrice:'Preço do veículo',cDown:'Entrada',cTerm:'Prazo',calcFine:'Estimativa apenas ilustrativa. Não inclui impostos, título, registro e taxas. Condições finais dependem da aprovação de crédito.',whyK:'POR QUE A CONDU',whyH:'Feito para você.',w1h:'Carros reais, fotos reais',w1p:'Cada veículo fotografado de todos os ângulos. O que você vê é o que você dirige.',w2h:'Financiamento para cada história',w2p:'Grande variedade de opções de financiamento para você ter o carro que quer pelo preço que merece.',w3h:'Falamos a sua língua',w3p:'English, Español, Português. Fale com a gente como se estivesse em casa.',w4h:'Entrega em todos os EUA',w4p:'Mora em outro estado? Nossa empresa irmã CONDU Auto Transport leva seu carro de porta a porta.',visK:'VISITE O PÁTIO',visH:'Venha ver pessoalmente.',d1:'Seg – Sex',d2:'Sábado',d3:'Domingo',closed:'Fechado',dir:'Como chegar',office:'Escritório',upd:'Estoque atualizado',call:'Ligar agora',test:'Agendar test drive',share:'Compartilhar',cmpAdd:'Comparar',cmpRem:'Tirar da comparação',shipT:'Mora em outro estado? Levamos até sua porta com a CONDU Auto Transport.',similar:'VEÍCULOS PARECIDOS',cmpSel:'selecionados',cmpGo:'Comparar',clear:'Limpar',cmpH:'Lado a lado',
+pt:{heroTag:'AUTO SALES · KISSIMMEE, FLÓRIDA',heroAbout:'A Condu Auto Sales é uma revenda de <u>seminovos</u> em <u>Kissimmee, Flórida</u>. Carros reais, fotos reais e <u>financiamento</u> para cada história. <u>We speak English</u>, hablamos español.',scroll:'Role para entrar no pátio',pick:'Escolha seu caminho',pickS:'TOQUE EM UM DOS FARÓIS',pBuy:'COMPRAR',pFin:'FINANCIAR',luK:'O DESFILE',luH:'veículos. Um só pátio.',boot:'INICIANDO SHOWROOM',vehicles:'VEÍCULOS',nInv:'Estoque',nAi:'Condu AI',nFin:'Financiamento',nVisit:'Visite',h1a:'Leve para casa',h1b:'algo extraordinário.',heroP:'Carros, SUVs e picapes seminovos escolhidos a dedo. Fotos reais, preços reais, financiamento para cada história.',ctaInv:'Ver estoque',ctaPre:'Pré-aprovação',viewCar:'Ver este carro',st1:'veículos em estoque',st2:'a partir de',st3:'marcas no pátio',st4:'idiomas: EN · ES · PT',aiH:'Seu consultor pessoal de carros.',aiP:'Diga o que você precisa com suas palavras. Ele procura em todo o pátio em tempo real.',online:'online',ask:'Perguntar',invK:'ESTOQUE AO VIVO',invH:'Encontre o seu.',searchPh:'Busque marca, modelo, cor…',maxP:'Até',results:'veículos',reset:'Limpar filtros',finK:'FINANCIAMENTO',finH:'Aprovado para a estrada.',finP:'Grande variedade de opções de financiamento. Faça a pré-aprovação online em minutos, sem afetar seu crédito e sem precisar de SSN.',fs1:'Pré-aprovação online em minutos',fs2:'Escolha o carro e faça o test drive',fs3:'Assine, pegue a chave e vá para casa',apply:'Ficha de crédito completa',calcT:'SIMULADOR DE PARCELA',mo:'/mês',cPrice:'Preço do veículo',cDown:'Entrada',cTerm:'Prazo',calcFine:'Estimativa apenas ilustrativa. Não inclui impostos, título, registro e taxas. Condições finais dependem da aprovação de crédito.',whyK:'POR QUE A CONDU',whyH:'Feito para você.',w1h:'Carros reais, fotos reais',w1p:'Cada veículo fotografado de todos os ângulos. O que você vê é o que você dirige.',w2h:'Financiamento para cada história',w2p:'Grande variedade de opções de financiamento para você ter o carro que quer pelo preço que merece.',w3h:'Falamos a sua língua',w3p:'English, Español, Português. Fale com a gente como se estivesse em casa.',w4h:'Entrega em todos os EUA',w4p:'Mora em outro estado? Nossa empresa irmã CONDU Auto Transport leva seu carro de porta a porta.',visK:'VISITE O PÁTIO',visH:'Venha ver pessoalmente.',d1:'Seg – Sex',d2:'Sábado',d3:'Domingo',closed:'Fechado',dir:'Como chegar',office:'Escritório',upd:'Estoque atualizado',call:'Ligar agora',test:'Agendar test drive',share:'Compartilhar',cmpAdd:'Comparar',cmpRem:'Tirar da comparação',shipT:'Mora em outro estado? Levamos até sua porta com a CONDU Auto Transport.',similar:'VEÍCULOS PARECIDOS',cmpSel:'selecionados',cmpGo:'Comparar',clear:'Limpar',cmpH:'Lado a lado',
  all:'Todos',SUV:'SUV',SEDAN:'Sedã',HATCHBACK:'Hatch',PICKUP:'Picape',allMakes:'Todas as marcas',sRec:'Destaques',sPa:'Preço: menor para maior',sPd:'Preço: maior para menor',sY:'Mais novos',sM:'Menor quilometragem',noRes:'Nenhum veículo encontrado. Amplie os filtros.',callP:'Consulte o preço',est:'aprox.',noPh:'FOTOS EM BREVE',
  spY:'ANO',spM:'MILHAS',spE:'MOTOR',spT:'CÂMBIO',spD:'TRAÇÃO',spX:'COR EXTERNA',spI:'INTERIOR',spF:'COMBUSTÍVEL',spV:'VIN',spS:'ESTOQUE #',spP:'PREÇO',spEP:'PARCELA APROX.',spDr:'PORTAS',
  open:'Aberto agora',closedNow:'Fechado agora',opens:'abre',closes:'fecha',
@@ -84,6 +85,7 @@ const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearT
 function applyLang(){
   document.documentElement.lang=L;
   $$('[data-i]').forEach(e=>{const v=t(e.dataset.i); if(typeof v==='string') e.textContent=v});
+  $$('[data-i-html]').forEach(e=>{const v=t(e.dataset.iHtml);if(v)e.innerHTML=v});
   $$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
   buildFilters(); render(); showHeroInfo(); aiChips(); openNow(); calc();
@@ -92,16 +94,15 @@ function applyLang(){
 }
 
 /* ---------- boot ---------- */
-const boot=()=>{let n=0;const tot=INV.length, imgs=FEAT.map(c=>cutL(c)).concat(['img/brand/logo-s.webp']);
+const boot=()=>{let n=0;const tot=INV.length, imgs=FEAT.slice(0,1).flatMap(c=>{const h=heroSrc(c);return[h.bg,h.car]}).concat(['img/brand/logo-s.webp']);
   let loaded=0; const bump=()=>{loaded++; $('.boot-bar i').style.width=(loaded/imgs.length*100)+'%'};
   imgs.forEach(s=>{const im=new Image();im.onload=im.onerror=bump;im.src=s});
-  const iv=setInterval(()=>{n=Math.min(tot,n+1);$('#bootN').textContent=String(n).padStart(2,'0');if(n>=tot)clearInterval(iv)},28);
+  const iv=setInterval(()=>{n=Math.min(100,n+3);$('#bootN').textContent=n;if(n>=100)clearInterval(iv)},30);
   const end=()=>{$('#boot').classList.add('done');document.body.classList.remove('lock');heroStart()};
   const wait=Date.now(); const chk=setInterval(()=>{if((loaded>=imgs.length&&Date.now()-wait>1300)||Date.now()-wait>4500){clearInterval(chk);end()}},100);
 };
 
 /* ---------- nav / cursor ---------- */
-addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>40),{passive:true});
 $('.burger').onclick=()=>document.body.classList.toggle('menu');
 $$('.links a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu'));
 $$('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem('cl',L);applyLang()});
@@ -110,71 +111,69 @@ if(matchMedia('(pointer:fine)').matches){const c=$('#cursor');let x=0,y=0,cx=0,c
   (function f(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(f)})();
   document.addEventListener('mouseover',e=>c.classList.toggle('big',!!e.target.closest('a,button,.card,.mini')));}
 
-/* ---------- dust ---------- */
-(()=>{const cv=$('#dust'),x=cv.getContext('2d');let W,H,P=[];
-  const rs=()=>{W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;P=Array.from({length:Math.min(90,W/18)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,v:Math.random()*.25+.05,a:Math.random()*.6+.1}))};
-  rs();addEventListener('resize',rs);
-  (function f(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRatio;p.x+=Math.sin(p.y/60)*.15;if(p.y<0){p.y=H;p.x=Math.random()*W}
-    x.beginPath();x.arc(p.x,p.y,p.r*devicePixelRatio,0,7);x.fillStyle=`rgba(248,220,140,${p.a})`;x.fill()}
-    if(!document.hidden&&scrollY<innerHeight*1.2)requestAnimationFrame(f);else setTimeout(()=>requestAnimationFrame(f),400)})();
-})();
-
-/* ---------- HERO showroom ---------- */
-let hi=0,hTimer,hBusy=false;
-const DUR=7000;
-const HUDPTS=[ // [anchor x,y on stage (0-1000,0-560)], label box position (%), side
-  {a:[200,330],b:[4,18],k:'spY'},{a:[300,500],b:[2,74],k:'spM'},{a:[640,180],b:[62,0],k:'spE',opt:1},{a:[860,380],b:[80,68],k:'spP'}];
-function hudVals(c){return{spY:`${c.y} · ${c.mk.toUpperCase()}`,spM:miles(c.mi),spE:c.eng.split(',').slice(-1)[0].trim()+' '+(c.eng.match(/V6|4-cyl/i)||[''])[0].toUpperCase(),spP:money(c.p)}}
-function scramble(el,txt){const ch='0123456789$#%ABCDEFX';let f=0;const n=14;const iv=setInterval(()=>{f++;el.textContent=txt.split('').map((s,i)=>s===' '||f>n*(i/txt.length)+4?s:ch[Math.random()*ch.length|0]).join('');if(f>n+6){clearInterval(iv);el.textContent=txt}},40)}
-function drawHud(c){const svg=$('#hudLines'),hud=$('#hud');svg.classList.remove('on');hud.classList.remove('on');
-  const v=hudVals(c);
-  svg.innerHTML=HUDPTS.map(p=>{const bx=p.b[0]*10+40,by=p.b[1]*5.6+20;return`<path class="${p.opt?'opt':''}" d="M${p.a[0]},${p.a[1]} L${(p.a[0]+bx)/2},${by} L${bx},${by}"/><circle cx="${p.a[0]}" cy="${p.a[1]}" r="4"/>`}).join('');
-  hud.innerHTML=HUDPTS.map(p=>`<div class="c ${p.opt?'opt':''}" style="left:${p.b[0]}%;top:${p.b[1]}%"><small>${t(p.k)}</small><b data-v="${esc(v[p.k])}">${esc(v[p.k])}</b></div>`).join('');
-  setTimeout(()=>{svg.classList.add('on');hud.classList.add('on');$$('#hud b').forEach(b=>scramble(b,b.dataset.v))},900);
-}
+/* ---------- HERO: cinematic stills ---------- */
+let hi=0,hTimer,hBusy=false;const DUR=7000;
+const mob=()=>matchMedia('(max-width:860px)').matches;
+function heroSrc(c){const H=window.HERO[c.id],m=mob();return{bg:`img/hero/${c.id}-${m?'m':'d'}.jpg`,car:`img/hero/${c.id}-${m?'mc':'dc'}.webp`,box:m?H.m:H.d}}
 function showHeroInfo(){const c=FEAT[hi];if(!c)return;$('#hiIdx').textContent=`${String(hi+1).padStart(2,'0')} / ${String(FEAT.length).padStart(2,'0')}`;
-  $('#hiName').textContent=`${c.y} ${c.mk} ${c.md}${c.tr?' '+c.tr:''}`;$('#hiPrice').textContent=money(c.p);
-  const v=hudVals(c);$$('#hud b').forEach((b,i)=>{const k=HUDPTS[i].k;b.textContent=v[k]});$$('#hud small').forEach((s,i)=>s.textContent=t(HUDPTS[i].k))}
+  $('#hiName').textContent=`${c.y} ${c.mk} ${c.md}`;$('#hiPrice').textContent=money(c.p)}
 function setRail(){$$('#rail button').forEach((b,i)=>{b.classList.remove('on','done');void b.offsetWidth;if(i<hi)b.classList.add('done');if(i===hi)b.classList.add('on')})}
-function heroGo(n,instant){if(hBusy&&!instant)return;hBusy=true;const img=$('#heroCar'),g=$('#ghost');
+function place(c){const {bg,car,box}=heroSrc(c);const B=$('#hBg'),C=$('#hCar');
+  return Promise.all([bg,car].map(u=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=u}))).then(()=>{
+    B.src=bg;C.src=car;C.alt=c.name;C.style.left=box.l+'%';C.style.top=box.t+'%';C.style.width=box.w+'%';
+    $('#hero').style.setProperty('--ox',(box.l+box.w*.5)+'%');$('#hero').style.setProperty('--oy',(box.t+12)+'%')})}
+function heroGo(n,first){if(hBusy&&!first)return;hBusy=true;const F_=$('#hFrame');
   hi=(n+FEAT.length)%FEAT.length;const c=FEAT[hi];
-  $('#hero').classList.add('braking');img.classList.add('out');g.classList.add('out');$('#hud').classList.remove('on');$('#hudLines').classList.remove('on');
-  setTimeout(()=>{img.style.transition='none';img.classList.remove('out');img.classList.add('in');img.src=cutL(c);img.alt=c.name;
-    const go=()=>{void img.offsetWidth;img.style.transition='';img.classList.remove('in');g.textContent=c.md.toUpperCase().split(' ')[0];g.classList.remove('out');
-      const s=$('#scan');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');drawHud(c);showHeroInfo();setRail();
-      setTimeout(()=>{$('#hero').classList.remove('braking');hBusy=false},900)};
-    img.decode?img.decode().then(go,go):(img.onload=go);
-  },instant?0:650);
-  clearTimeout(hTimer);hTimer=setTimeout(()=>heroGo(hi+1),DUR);
-}
-function heroStart(){$('#rail').innerHTML=FEAT.map((c,i)=>`<button aria-label="${esc(c.name)}" style="--dur:${DUR}ms"><i></i></button>`).join('');
+  if(!first)F_.classList.add('out');
+  setTimeout(()=>place(c).then(()=>{F_.classList.remove('push');void F_.offsetWidth;F_.classList.remove('out');
+    requestAnimationFrame(()=>F_.classList.add('push'));
+    const fl=$('.h-flare');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+    showHeroInfo();setRail();setTimeout(()=>hBusy=false,900)}),first?0:900);
+  clearTimeout(hTimer);hTimer=setTimeout(()=>heroGo(hi+1),DUR)}
+function heroStart(){$('#rail').innerHTML=FEAT.map(c=>`<button aria-label="${esc(c.name)}" style="--dur:${DUR}ms"><i></i></button>`).join('');
   $$('#rail button').forEach((b,i)=>b.onclick=()=>heroGo(i));heroGo(0,true)}
-$('#prevCar').onclick=()=>heroGo(hi-1);$('#nextCar').onclick=()=>heroGo(hi+1);
 $('#hiOpen').onclick=()=>openDetail(FEAT[hi].id);
-$('#stage').onclick=()=>openDetail(FEAT[hi].id);$('#stage').style.cursor='pointer';
+$('#hCar').style.cursor='pointer';$('#hCar').onclick=()=>openDetail(FEAT[hi].id);
 (()=>{let sx=0;$('#hero').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('#hero').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)heroGo(hi+(d<0?1:-1))})})();
-addEventListener('mousemove',e=>{if(scrollY>innerHeight)return;const rx=(e.clientY/innerHeight-.5)*-6,ry=(e.clientX/innerWidth-.5)*10;$('#carWrap').style.transform=`perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg)`;$('#ghost').style.translate=`${ry*-4}px ${rx*3}px`});
-addEventListener('scroll',()=>{const y=scrollY;if(y>innerHeight)return;$('#stage').style.translate=`0 ${y*.18}px`;$('.hero-copy').style.translate=`0 ${y*-.12}px`;$('.hero-copy').style.opacity=1-y/(innerHeight*.7)},{passive:true});
+let wasMob=mob();addEventListener('resize',()=>{if(mob()!==wasMob){wasMob=mob();place(FEAT[hi])}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(hTimer);else hTimer=setTimeout(()=>heroGo(hi+1),DUR)});
+addEventListener('mousemove',e=>{if(scrollY>innerHeight)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  $('.h-word').style.translate=`${x*-24}px ${y*-10}px`;$('#hCar').style.translate=`${x*10}px ${y*4}px`});
+
+/* ---------- INTRO scroll: push into the car, headlights become doors ---------- */
+let inRaf=0;
+function intro(){inRaf=0;const sec=$('#intro'),r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
+  const k=Math.min(1,Math.max(0,-r.top/tot)),h=$('#hero'),p=$('#portal');
+  const z=Math.min(1,k/.55),e=z*z*(3-2*z);
+  h.style.transform=`scale(${1+e*2.2})`;h.style.opacity=String(1-Math.min(1,Math.max(0,(k-.3)/.25)));
+  h.style.filter=`blur(${Math.max(0,(k-.25)*14)}px)`;
+  const q=Math.min(1,Math.max(0,(k-.45)/.25));p.style.opacity=q;p.classList.toggle('on',q>0.02);
+  $('.p-car').style.transform=`scale(${.82+q*.18})`;
+  if(k>.5)clearTimeout(hTimer);else if(!hTimer&&!document.hidden)hTimer=setTimeout(()=>heroGo(hi+1),DUR);
+  $('#nav').classList.toggle('solid',scrollY>sec.offsetHeight-innerHeight*1.2||k>.45)}
+addEventListener('scroll',()=>{if(!inRaf)inRaf=requestAnimationFrame(intro)},{passive:true});addEventListener('resize',intro);
+$('#pBuy').onclick=e=>{e.preventDefault();$('#inventory').scrollIntoView({behavior:'smooth'})};
+$('#pFin').onclick=e=>{e.preventDefault();$('#finance').scrollIntoView({behavior:'smooth'})};
 
 /* ---------- marquee / stats ---------- */
 const MAKES=[...new Set(INV.map(c=>c.mk))];
 $('#mq').innerHTML=[...MAKES,...MAKES,...MAKES,...MAKES].map(m=>`<span>${esc(m.toUpperCase())}</span>`).join('');
-$('#stCars').dataset.to=INV.length;$('#heroCount').textContent=INV.length;
+$('#mq2').innerHTML=Array(10).fill(['KISSIMMEE','FLORIDA','PRE-OWNED','FINANCING','EN · ES · PT']).flat().map(m=>`<span>${m}</span>`).join('');
+$('#stCars').dataset.to=INV.length;
 $('#stFrom').dataset.to=Math.min(...INV.filter(c=>c.p).map(c=>c.p));$('#stMakes').dataset.to=MAKES.length;
 const countUp=e=>{const to=+e.dataset.to,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1600),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=to>999?v.toLocaleString('en-US'):v;if(k<1)requestAnimationFrame(f)})(t0)};
 
 /* ---------- lineup (scroll cinema) ---------- */
-const LU=INV.filter(c=>c.cut).sort((a,b)=>b.y-a.y||b.p-a.p);
+const LU=INV.filter(c=>c.n).sort((a,b)=>b.y-a.y||b.p-a.p);
 $('#luN').textContent=INV.length;
-$('#luTrack').innerHTML=LU.map(c=>`<div class="lu-car far" data-id="${c.id}"><img loading="lazy" decoding="async" src="${cutS(c)}" alt="${esc(c.name)}"><div class="lc-t">${esc(c.name)}</div><div class="lc-p">${money(c.p)} · ${miles(c.mi)}</div></div>`).join('');
+$('#luTrack').innerHTML=LU.map(c=>`<div class="lu-car far" data-id="${c.id}"><div class="ph"><img loading="lazy" decoding="async" src="${ph0(c)}" alt="${esc(c.name)}"></div><div class="lc-t">${esc(c.name)}</div><div class="lc-p">${money(c.p)} · ${miles(c.mi)}</div></div>`).join('');
 $$('.lu-car').forEach(e=>e.onclick=()=>openDetail(e.dataset.id));
 let luRaf=0;
 function lineup(){luRaf=0;const sec=$('#lineup'),r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
   if(r.top>innerHeight||r.bottom<0)return;const k=Math.min(1,Math.max(0,-r.top/tot));
   const tr=$('#luTrack'),max=tr.scrollWidth-innerWidth;tr.style.transform=`translateX(${-k*max}px)`;$('#luBar').style.width=k*100+'%';
   $('.lu-bg').style.transform=`translate(${k*-30}%,-50%)`;
-  const mid=innerWidth/2;$$('.lu-car').forEach(e=>{const b=e.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);e.classList.toggle('far',d>b.width*.6)})}
+  const mid=innerWidth/2;$$('.lu-car').forEach(e=>{const b=e.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);e.classList.toggle('far',d>b.width*.6);const rx=Math.max(-40,Math.min(40,(b.left+b.width/2-mid)/innerWidth*-70));e.style.transform=`rotateY(${rx}deg) scale(${d>b.width*.6?.86:1})`})}
 addEventListener('scroll',()=>{if(!luRaf)luRaf=requestAnimationFrame(lineup)},{passive:true});addEventListener('resize',lineup);
 
 /* ---------- reveal ---------- */
@@ -201,7 +200,7 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 const hay=c=>norm([c.y,c.mk,c.md,c.tr,c.body,t(c.body),c.ext,...(COL[c.ext]||[]),c.eng,c.drv,c.id].join(' '));
 function list(){let a=INV.filter(c=>(!F.body||c.body===F.body)&&(!F.make||c.mk===F.make)&&(!c.p||c.p<=F.max));
   if(F.q){const w=norm(F.q).split(/\s+/).filter(Boolean);a=a.filter(c=>{const h=hay(c);return w.every(x=>h.includes(x))})}
-  const s={pa:(x,y)=>(x.p||1e9)-(y.p||1e9),pd:(x,y)=>y.p-x.p,y:(x,y)=>y.y-x.y||y.p-x.p,m:(x,y)=>x.mi-y.mi,rec:(x,y)=>(y.cut-x.cut)||(y.p-x.p)}[F.sort];
+  const s={pa:(x,y)=>(x.p||1e9)-(y.p||1e9),pd:(x,y)=>y.p-x.p,y:(x,y)=>y.y-x.y||y.p-x.p,m:(x,y)=>x.mi-y.mi,rec:(x,y)=>((y.n>0)-(x.n>0))||(y.p-x.p)}[F.sort];
   return a.sort(s)}
 const CMP=new Set(JSON.parse(localStorage.getItem('cmp')||'[]').filter(id=>INV.some(c=>c.id===id)));
 const silh=`<svg viewBox="0 0 120 56"><path d="M6 40c0-6 4-8 10-9l14-3 14-11c4-3 9-4 14-4h18c6 0 10 2 14 6l9 9 12 2c5 1 8 4 8 10v4H6z"/><circle cx="30" cy="44" r="8"/><circle cx="92" cy="44" r="8"/></svg>`;
@@ -209,10 +208,9 @@ function card(c){const badge=c.y>=2025?'NEW ARRIVAL':c.mi<10000?'LOW MILES':'';
   return `<article class="card" data-id="${c.id}" tabindex="0">
   ${badge?`<span class="badge">${badge}</span>`:''}
   <button class="cmpb ${CMP.has(c.id)?'on':''}" data-c="${c.id}" aria-label="${t('cmpAdd')}"><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h5M16 16h5"/></svg></button>
-  <div class="ph">${c.cut?`<img loading="lazy" decoding="async" src="${cutS(c)}" alt="${esc(c.name)}">`:`<div class="np">${silh}<span>${t('noPh')}</span></div>`}</div>
+  <div class="ph">${c.n?`<img loading="lazy" decoding="async" src="${ph0(c)}" alt="${esc(c.name)}">`:`<div class="np">${silh}<span>${t('noPh')}</span></div>`}<div class="pr-o">${money(c.p)}</div>${c.p?`<div class="em-o">${t('est')} $${Math.round(pmt(c.p))}${t('mo')}</div>`:''}</div>
   <div class="bd"><div class="t">${esc(c.name)}</div><div class="tr">${esc(c.tr||'')}</div>
-  <div class="tags"><span>${miles(c.mi)}</span><span>${esc(c.drv)}</span><span>${esc(col(c.ext))}</span><span>${esc(t(c.body))}</span></div>
-  <div class="row"><div class="pr">${money(c.p)}</div><div class="em">${c.p?`${t('est')} $${Math.round(pmt(c.p))}${t('mo')}`:''}</div></div></div></article>`}
+  <div class="tags"><span>${miles(c.mi)}</span><span>${esc(c.drv)}</span><span>${esc(col(c.ext))}</span></div></div></article>`}
 let cio;
 function render(){const a=list();$('#invN').textContent=a.length;
   $('#cars').innerHTML=a.length?a.map(card).join(''):`<div class="empty">${t('noRes')}</div>`;
@@ -220,7 +218,7 @@ function render(){const a=list();$('#invN').textContent=a.length;
   $$('#cars .card').forEach(el=>{cio.observe(el);
     el.onclick=e=>{if(e.target.closest('.cmpb'))return;openDetail(el.dataset.id)};
     el.onkeydown=e=>{if(e.key==='Enter')openDetail(el.dataset.id)};
-    if(matchMedia('(pointer:fine)').matches){el.onmousemove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`};el.onmouseleave=()=>el.style.transform=''}
+    
   });
   $$('#cars .cmpb').forEach(b=>b.onclick=()=>toggleCmp(b.dataset.c));
 }
@@ -228,7 +226,7 @@ function render(){const a=list();$('#invN').textContent=a.length;
 /* ---------- detail ---------- */
 let cur=null,gi=0;
 function specs(c){return[['spY',c.y],['spM',miles(c.mi)],['spE',c.eng],['spT',txL(c.tx)],['spD',c.drv],['spF',fuel(c)],['spX',col(c.ext)],['spI',col(c.int_)],['spDr',c.dr],['spS',c.id],['spV',c.vin]]}
-function mini(c){return`<a class="mini" href="#car=${c.id}" data-id="${c.id}">${c.cut?`<img loading="lazy" src="${cutS(c)}" alt="">`:`<div style="height:92px;display:grid;place-items:center;color:var(--dim)">${silh}</div>`}<b>${esc(c.name)}</b><span>${money(c.p)}</span></a>`}
+function mini(c){return`<a class="mini" href="#car=${c.id}" data-id="${c.id}">${c.n?`<img loading="lazy" src="${gal(c,0,0)}" alt="">`:`<div class="np-m">${silh}</div>`}<b>${esc(c.name)}</b><span>${money(c.p)}</span></a>`}
 function openDetail(id,keep){const c=INV.find(x=>x.id===id);if(!c)return;cur=c;if(!keep)gi=0;
   $('#dStock').textContent=`STOCK ${c.id} · VIN ${c.vin}`;$('#dTitle').textContent=c.name;$('#dTrim').textContent=[c.tr,t(c.body)].filter(Boolean).join(' · ');
   $('#dPrice').textContent=money(c.p);$('#dEst').textContent=c.p?`${t('est')} $${Math.round(pmt(c.p))}${t('mo')}*`:'';
@@ -242,7 +240,7 @@ function openDetail(id,keep){const c=INV.find(x=>x.id===id);if(!c)return;cur=c;i
   if(location.hash!=='#car='+c.id)history.pushState(null,'','#car='+c.id);
 }
 function gShow(i){const c=cur;const img=$('#dImg');
-  if(!c.n){$('#dBg').removeAttribute('src');img.src=c.cut?cutL(c):'';img.style.opacity=c.cut?1:0;$('#gN').textContent=t('noPh');$('#gPrev').style.display=$('#gNext').style.display='none';return}
+  if(!c.n){$('#dBg').removeAttribute('src');img.removeAttribute('src');img.style.opacity=0;$('#gN').textContent=t('noPh');$('#gPrev').style.display=$('#gNext').style.display='none';return}
   $('#gPrev').style.display=$('#gNext').style.display='';gi=(i+c.n)%c.n;img.style.opacity=.2;const s=gal(c,gi);const pre=new Image();pre.onload=()=>{img.src=s;$('#dBg').src=s;img.style.opacity=1};pre.src=s;
   img.alt=`${c.name} — ${gi+1}`;$('#gN').textContent=`${gi+1} / ${c.n}`;
   $$('#dThumbs button').forEach((b,k)=>b.classList.toggle('on',k===gi));const on=$('#dThumbs .on');on&&on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
@@ -266,7 +264,7 @@ $('#cmpOpen').onclick=()=>{const cs=[...CMP].map(id=>INV.find(c=>c.id===id));
   const best=(f,lo)=>{const v=cs.map(f).filter(x=>x>0);return x=>v.length>1&&x===(lo?Math.min(...v):Math.max(...v))};
   const bp=best(c=>c.p,1),bm=best(c=>c.mi,1),by=best(c=>c.y);
   const row=(k,fn,b)=>`<tr><th>${t(k)}</th>${cs.map(c=>`<td class="${b&&b(c)?'best':''}">${fn(c)}</td>`).join('')}</tr>`;
-  $('#cmpT').innerHTML=`<div style="overflow-x:auto"><table class="ctab"><tr><th></th>${cs.map(c=>`<td>${c.cut?`<img src="${cutS(c)}" alt="">`:''}<b>${esc(c.name)}</b><br><a class="link" href="#car=${c.id}">${t('viewCar')}</a></td>`).join('')}</tr>
+  $('#cmpT').innerHTML=`<div style="overflow-x:auto"><table class="ctab"><tr><th></th>${cs.map(c=>`<td>${c.n?`<img src="${ph0(c)}" alt="">`:''}<b>${esc(c.name)}</b><br><a class="link" href="#car=${c.id}">${t('viewCar')}</a></td>`).join('')}</tr>
   ${row('spP',c=>money(c.p),c=>bp(c.p))}${row('spEP',c=>c.p?'$'+Math.round(pmt(c.p))+t('mo'):'—')}${row('spY',c=>c.y,c=>by(c.y))}${row('spM',c=>miles(c.mi),c=>bm(c.mi))}
   ${row('spE',c=>esc(c.eng))}${row('spT',c=>esc(txL(c.tx)))}${row('spD',c=>esc(c.drv))}${row('spF',c=>fuel(c))}${row('spX',c=>col(c.ext))}</table></div>`;
   $$('#cmpT a').forEach(a=>a.onclick=()=>$('#cmp').classList.remove('on'));
@@ -346,7 +344,7 @@ function search(q){let a=INV.slice();const f=[];
     const q2={...q};for(const k of soft){delete q2[k];r=search(q2).r;if(r.length)break}
     if(!r.length&&q.maxP)r=INV.filter(c=>c.p&&(!q.body||c.body===q.body)).sort((x,y)=>Math.abs(x.p-q.maxP)-Math.abs(y.p-q.maxP)).slice(0,6)}
   const srt=q.sort||(q.maxP?'pd':q.sport?'y':'rec');
-  const S={pa:(x,y)=>(x.p||1e9)-(y.p||1e9),pd:(x,y)=>y.p-x.p,y:(x,y)=>y.y-x.y,m:(x,y)=>x.mi-y.mi,rec:(x,y)=>(y.cut-x.cut)||(y.y-x.y)};
+  const S={pa:(x,y)=>(x.p||1e9)-(y.p||1e9),pd:(x,y)=>y.p-x.p,y:(x,y)=>y.y-x.y,m:(x,y)=>x.mi-y.mi,rec:(x,y)=>((y.n>0)-(x.n>0))||(y.y-x.y)};
   if(q.sport)r.sort((x,y)=>(/sport|xse|se|limited/i.test(y.tr)-/sport|xse|se|limited/i.test(x.tr))||S[srt](x,y));else r.sort(S[srt]);
   return{r,exact,hasFilter:f.length>0||!!q.sort}}
 const act=(href,label,gold,ext)=>`<a class="btn ${gold?'gold':'ghost-b'} sm" href="${href}" ${ext?'target="_blank" rel="noopener"':''}>${label}</a>`;
@@ -364,7 +362,7 @@ async function ask(text){text=text.trim();if(!text)return;$('#aiInput').value=''
 }
 function aiChips(){$('#aiChips').innerHTML=t('aiPh').map(p=>`<button>${esc(p)}</button>`).join('');$$('#aiChips button').forEach(b=>b.onclick=()=>ask(b.textContent))}
 $('#aiForm').onsubmit=e=>{e.preventDefault();ask($('#aiInput').value)};
-new IntersectionObserver(es=>$('#fab').classList.toggle('hide',es[0].isIntersecting),{threshold:.05}).observe($('#ai'));
+const fabUpd=()=>{const a=$('#ai').getBoundingClientRect();$('#fab').classList.toggle('hide',scrollY<$('#intro').offsetHeight-innerHeight*.5||(a.top<innerHeight&&a.bottom>0))};addEventListener('scroll',fabUpd,{passive:true});fabUpd();
 let aiGreeted=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!aiGreeted){aiGreeted=true;say(t('aiHi'))}},{threshold:.4}).observe($('#term'));
 $('#fab').onclick=()=>{$('#ai').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#aiInput').focus({preventScroll:true}),700)};
 (()=>{let i=0;setInterval(()=>{if(document.activeElement!==$('#aiInput')){const p=t('aiPh');$('#aiInput').placeholder=p[i++%p.length]+'…'}},3000)})();
