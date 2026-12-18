@@ -122,7 +122,7 @@ function place(c){const {bg,car,box}=heroSrc(c);const B=$('#hBg'),C=$('#hCar');
   return Promise.all([bg,car].map(u=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=u}))).then(()=>{
     B.src=bg;C.src=car;C.alt=c.name;C.style.left=box.l+'%';C.style.top=box.t+'%';C.style.width=box.w+'%';
     $('#hero').style.setProperty('--ox',(box.l+box.w*.5)+'%');$('#hero').style.setProperty('--oy',(box.t+12)+'%')})}
-function heroGo(n,first){if(hBusy&&!first)return;hBusy=true;const F_=$('#hFrame');
+function heroGo(n,first){if(!first&&K>.01){clearTimeout(hTimer);hTimer=setTimeout(()=>heroGo(n),1200);return}if(hBusy&&!first)return;hBusy=true;const F_=$('#hFrame');
   hi=(n+FEAT.length)%FEAT.length;const c=FEAT[hi];
   if(!first)F_.classList.add('out');
   setTimeout(()=>place(c).then(()=>{F_.classList.remove('push');void F_.offsetWidth;F_.classList.remove('out');
@@ -138,19 +138,28 @@ $('#hCar').style.cursor='pointer';$('#hCar').onclick=()=>openDetail(FEAT[hi].id)
 let wasMob=mob();addEventListener('resize',()=>{if(mob()!==wasMob){wasMob=mob();place(FEAT[hi])}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(hTimer);else hTimer=setTimeout(()=>heroGo(hi+1),DUR)});
 addEventListener('mousemove',e=>{if(scrollY>innerHeight)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-  $('.h-word').style.translate=`${x*-24}px ${y*-10}px`;$('#hCar').style.translate=`${x*10}px ${y*4}px`});
+  $('.h-word').style.translate=`${x*-24}px ${y*-10}px`;$('#hCar').style.setProperty('--mx',x*10+'px');$('#hCar').style.setProperty('--my',y*4+'px')});
 
 /* ---------- INTRO scroll: push into the car, headlights become doors ---------- */
 let inRaf=0;
+let K=0;
+const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 function intro(){inRaf=0;const sec=$('#intro'),r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
-  const k=Math.min(1,Math.max(0,-r.top/tot)),h=$('#hero'),p=$('#portal');
-  const z=Math.min(1,k/.55),e=z*z*(3-2*z);
-  h.style.transform=`scale(${1+e*2.2})`;h.style.opacity=String(1-Math.min(1,Math.max(0,(k-.3)/.25)));
-  h.style.filter=`blur(${Math.max(0,(k-.25)*14)}px)`;
-  const q=Math.min(1,Math.max(0,(k-.45)/.25));p.style.opacity=q;p.classList.toggle('on',q>0.02);
+  const k=Math.min(1,Math.max(0,-r.top/tot)),h=$('#hero'),p=$('#portal'),C=$('#hCar'),B=$('#hBg'),W=$('.h-word');K=k;
+  // 1) car comes OUT of the screen toward the viewer
+  const e=sm(k/.42),e2=e*e;
+  C.style.setProperty('--sc',1+e2*3.6);C.style.setProperty('--sy',(e2*34)+'vh');
+  C.style.filter=`drop-shadow(0 ${30+e*60}px ${30+e*50}px rgba(0,0,0,.7)) brightness(${1+e*.25}) blur(${Math.max(0,(k-.3)*30)}px)`;
+  // 2) the world stays behind: background pushes back, defocuses, darkens
+  B.style.scale=1+e*.12;B.style.filter=`blur(${e*7}px) brightness(${1-e*.55})`;
+  W.style.scale=1-e*.12;W.style.opacity=1-e*.75;
+  $('.h-car-info').style.opacity=$('.h-about').style.opacity=$('.rail').style.opacity=$('.scroll-hint').style.opacity=1-sm(k/.12);
+  if(k>.015&&!h._fl){h._fl=1;const fl=$('.h-flare');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go')}else if(k<.005)h._fl=0;
+  // 3) it flies past the camera, the portal opens
+  h.style.opacity=String(1-sm((k-.34)/.16));
+  const q=sm((k-.42)/.22);p.style.opacity=q;p.classList.toggle('on',q>0.02);
   $('.p-car').style.transform=`scale(${.82+q*.18})`;
-  if(k>.5)clearTimeout(hTimer);else if(!hTimer&&!document.hidden)hTimer=setTimeout(()=>heroGo(hi+1),DUR);
-  $('#nav').classList.toggle('solid',scrollY>sec.offsetHeight-innerHeight*1.2||k>.45)}
+  $('#nav').classList.toggle('solid',k>.45||scrollY>sec.offsetHeight-innerHeight*1.2)}
 addEventListener('scroll',()=>{if(!inRaf)inRaf=requestAnimationFrame(intro)},{passive:true});addEventListener('resize',intro);
 $('#pBuy').onclick=e=>{e.preventDefault();$('#inventory').scrollIntoView({behavior:'smooth'})};
 $('#pFin').onclick=e=>{e.preventDefault();$('#finance').scrollIntoView({behavior:'smooth'})};
