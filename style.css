@@ -151,24 +151,29 @@ h2 em{font-family:var(--fs);font-style:italic;text-transform:none;letter-spacing
 .stat b{display:block;font-family:var(--fd);font-weight:400;font-size:clamp(52px,6vw,96px);line-height:1;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat>span{display:block;margin-top:10px;color:var(--dim);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 
-/* lineup — 3D corridor */
-#lineup{position:relative;height:420vh}
-.lu-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1200px}
-.lu-bg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-family:var(--fd);font-size:clamp(120px,26vw,480px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(217,173,85,.13);white-space:nowrap;pointer-events:none}
+/* lineup — cars gliding over a dark showroom floor */
+#lineup{position:relative;height:480vh}
+.lu-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1400px;background:radial-gradient(70% 55% at 50% 72%,#1b1f29 0%,#07090e 60%,#05070c 100%)}
+.lu-sticky:before{content:"";position:absolute;left:50%;top:-10%;width:70vw;height:95%;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 0%,rgba(255,236,200,.16),transparent 70%);pointer-events:none}
+.lu-bg{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center;font-family:var(--fd);font-size:clamp(130px,24vw,440px);line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(217,173,85,.22);white-space:nowrap;pointer-events:none}
+.lu-bg.sw{animation:luw .9s var(--ease)}
+@keyframes luw{from{opacity:0;letter-spacing:.2em;filter:blur(8px)}to{opacity:1;letter-spacing:0;filter:none}}
 .lu-head{position:absolute;left:clamp(18px,5vw,72px);top:clamp(90px,13vh,130px);z-index:3}
 .lu-head h2{font-size:clamp(40px,5vw,80px)}
 .lu-head h2 #luN{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lu-track{position:absolute;left:0;top:58%;transform-style:preserve-3d;display:flex;align-items:center;gap:3vw;padding:0 50vw 0 55vw;will-change:transform;z-index:2}
-.lu-car{flex:0 0 auto;width:clamp(220px,22vw,360px);cursor:pointer;transition:transform .7s var(--ease),filter .7s;translate:0 -50%}
-.lu-car .ph{aspect-ratio:3/4;overflow:hidden;border-radius:4px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
-.lu-car img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) contrast(1.08) saturate(.9);transition:transform 1s var(--ease)}
-.lu-car:hover img{transform:scale(1.06)}
-.lu-car .lc-t{margin-top:16px;font-family:var(--fs);font-style:italic;font-size:22px;line-height:1.1}
-.lu-car .lc-p{font-size:12px;letter-spacing:.16em;color:var(--gold2);text-transform:uppercase;margin-top:4px}
-.lu-car.far{filter:brightness(.4) saturate(.6)}
+.lu-track{position:absolute;left:0;bottom:17vh;transform-style:preserve-3d;display:flex;align-items:flex-end;gap:2vw;padding:0 50vw 0 50vw;will-change:transform;z-index:2}
+.lu-car{flex:0 0 auto;width:clamp(280px,36vw,600px);margin:0 -4vw;cursor:pointer;text-align:center;transition:filter .6s,opacity .6s;transform-origin:50% 80%;will-change:transform}
+.lc-car{position:relative}
+.lc-car img{position:relative;z-index:1;width:100%;height:clamp(160px,20vw,330px);object-fit:contain;object-position:bottom;filter:brightness(.92) contrast(1.06) drop-shadow(0 18px 18px rgba(0,0,0,.75));-webkit-box-reflect:below 2px linear-gradient(transparent 70%,rgba(255,255,255,.16))}
+.lc-sh{position:absolute;left:8%;right:8%;bottom:-6px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent)}
+.lu-car .lc-t{margin-top:44px;font-family:var(--fs);font-style:italic;font-size:clamp(20px,1.8vw,28px);line-height:1.1;opacity:1;transition:opacity .5s}
+.lu-car .lc-p{font-size:12px;letter-spacing:.18em;color:var(--gold2);text-transform:uppercase;margin-top:4px;transition:opacity .5s}
+.lu-car.far{filter:brightness(.38) blur(1.2px)}
+.lu-car.far .lc-t,.lu-car.far .lc-p{opacity:0}
+.lu-floor{display:block;position:absolute;left:0;right:0;bottom:0;height:34vh;background:linear-gradient(180deg,transparent,rgba(5,7,12,.85)),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 12vw);pointer-events:none;z-index:1}
 .lu-prog{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:6vh;height:1px;background:rgba(255,255,255,.1);z-index:3}
 .lu-prog i{display:block;height:100%;width:0;background:var(--gold2)}
-.lu-floor{display:none}
+@media (max-width:860px){.lu-car{width:78vw;margin:0 -10vw}.lu-track{bottom:20vh}.lu-bg{top:42%}}
 
 /* AI concierge */
 #ai{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:start}

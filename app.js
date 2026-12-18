@@ -164,16 +164,21 @@ $('#stFrom').dataset.to=Math.min(...INV.filter(c=>c.p).map(c=>c.p));$('#stMakes'
 const countUp=e=>{const to=+e.dataset.to,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1600),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=to>999?v.toLocaleString('en-US'):v;if(k<1)requestAnimationFrame(f)})(t0)};
 
 /* ---------- lineup (scroll cinema) ---------- */
-const LU=INV.filter(c=>c.n).sort((a,b)=>b.y-a.y||b.p-a.p);
+const LU=INV.filter(c=>c.cut).sort((a,b)=>b.y-a.y||b.p-a.p);
 $('#luN').textContent=INV.length;
-$('#luTrack').innerHTML=LU.map(c=>`<div class="lu-car far" data-id="${c.id}"><div class="ph"><img loading="lazy" decoding="async" src="${ph0(c)}" alt="${esc(c.name)}"></div><div class="lc-t">${esc(c.name)}</div><div class="lc-p">${money(c.p)} · ${miles(c.mi)}</div></div>`).join('');
+$('#luTrack').innerHTML=LU.map(c=>`<div class="lu-car far" data-id="${c.id}"><div class="lc-car"><img loading="lazy" decoding="async" src="${cutS(c)}" alt="${esc(c.name)}"><i class="lc-sh"></i></div><div class="lc-t">${esc(c.name)}</div><div class="lc-p">${money(c.p)} · ${miles(c.mi)}</div></div>`).join('');
 $$('.lu-car').forEach(e=>e.onclick=()=>openDetail(e.dataset.id));
-let luRaf=0;
+let luRaf=0,luCur='';
 function lineup(){luRaf=0;const sec=$('#lineup'),r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
   if(r.top>innerHeight||r.bottom<0)return;const k=Math.min(1,Math.max(0,-r.top/tot));
   const tr=$('#luTrack'),max=tr.scrollWidth-innerWidth;tr.style.transform=`translateX(${-k*max}px)`;$('#luBar').style.width=k*100+'%';
-  $('.lu-bg').style.transform=`translate(${k*-30}%,-50%)`;
-  const mid=innerWidth/2;$$('.lu-car').forEach(e=>{const b=e.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);e.classList.toggle('far',d>b.width*.6);const rx=Math.max(-40,Math.min(40,(b.left+b.width/2-mid)/innerWidth*-70));e.style.transform=`rotateY(${rx}deg) scale(${d>b.width*.6?.86:1})`})}
+  const mid=innerWidth/2;let best=null,bd=1e9;
+  $$('.lu-car').forEach(e=>{const b=e.getBoundingClientRect(),off=(b.left+b.width/2-mid)/innerWidth,d=Math.abs(off);
+    if(d<bd){bd=d;best=e}
+    const ry=Math.max(-55,Math.min(55,off*-90)),sc=Math.max(.62,1-d*.75),z=-d*600;
+    e.style.transform=`translateZ(${z}px) rotateY(${ry}deg) scale(${sc})`;e.classList.toggle('far',d>.14)});
+  if(best&&best.dataset.id!==luCur){luCur=best.dataset.id;const c=INV.find(x=>x.id===luCur);const g=$('.lu-bg');g.classList.remove('sw');void g.offsetWidth;g.textContent=c.md.split(' ')[0].toUpperCase();g.classList.add('sw')}
+  $('.lu-bg').style.translate=`${(k*-8)}% 0`}
 addEventListener('scroll',()=>{if(!luRaf)luRaf=requestAnimationFrame(lineup)},{passive:true});addEventListener('resize',lineup);
 
 /* ---------- reveal ---------- */
