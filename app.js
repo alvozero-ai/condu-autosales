@@ -121,7 +121,7 @@ function setRail(){$$('#rail button').forEach((b,i)=>{b.classList.remove('on','d
 function place(c){const {bg,car,box}=heroSrc(c);const B=$('#hBg'),C=$('#hCar');
   return Promise.all([bg,car].map(u=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=u}))).then(()=>{
     B.src=bg;C.src=car;C.alt=c.name;C.style.left=box.l+'%';C.style.top=box.t+'%';C.style.width=box.w+'%';
-    $('#hero').style.setProperty('--ox',(box.l+box.w*.5)+'%');$('#hero').style.setProperty('--oy',(box.t+12)+'%')})}
+    const G=$('#hGlow');G.style.left=(box.l+box.w*.08)+'%';G.style.top=(box.t+box.w*(mob()?.33:.33*1.78)*.55)+'%';$('#hero').style.setProperty('--fx',(box.l+box.w*.25)+'%');$('#hero').style.setProperty('--fy',(box.t+box.w*.3)+'%')})}
 function heroGo(n,first){if(!first&&K>.01){clearTimeout(hTimer);hTimer=setTimeout(()=>heroGo(n),1200);return}if(hBusy&&!first)return;hBusy=true;const F_=$('#hFrame');
   hi=(n+FEAT.length)%FEAT.length;const c=FEAT[hi];
   if(!first)F_.classList.add('out');
@@ -146,18 +146,25 @@ let K=0;
 const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 function intro(){inRaf=0;const sec=$('#intro'),r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
   const k=Math.min(1,Math.max(0,-r.top/tot)),h=$('#hero'),p=$('#portal'),C=$('#hCar'),B=$('#hBg'),W=$('.h-word');K=k;
-  // 1) car comes OUT of the screen toward the viewer
-  const e=sm(k/.42),e2=e*e;
-  C.style.setProperty('--sc',1+e2*3.6);C.style.setProperty('--sy',(e2*34)+'vh');
-  C.style.filter=`drop-shadow(0 ${30+e*60}px ${30+e*50}px rgba(0,0,0,.7)) brightness(${1+e*.25}) blur(${Math.max(0,(k-.3)*30)}px)`;
-  // 2) the world stays behind: background pushes back, defocuses, darkens
-  B.style.scale=1+e*.12;B.style.filter=`blur(${e*7}px) brightness(${1-e*.55})`;
-  W.style.scale=1-e*.12;W.style.opacity=1-e*.75;
+  // 1) the scene shrinks into a framed screen; the car stays big and sharp and breaks OUT of the frame
+  const e=sm(k/.3);
+  const ins=`inset(${e*17}% ${e*24}% ${e*20}% ${e*24}% round ${e*28}px)`;
+  B.style.clipPath=W.style.clipPath=ins;B.style.filter=`brightness(${1-e*.15})`;
+  const E=$('#hEdge');E.style.inset=`${e*17}% ${e*24}% ${e*20}% ${e*24}%`;E.style.opacity=e;
+  C.style.setProperty('--sc',1+e*.5);C.style.setProperty('--sy',(e*9)+'vh');W.style.scale=1-e*.18;
+  C.style.filter=`drop-shadow(0 ${30+e*50}px ${30+e*30}px rgba(0,0,0,.8))`;
   $('.h-car-info').style.opacity=$('.h-about').style.opacity=$('.rail').style.opacity=$('.scroll-hint').style.opacity=1-sm(k/.12);
-  if(k>.015&&!h._fl){h._fl=1;const fl=$('.h-flare');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go')}else if(k<.005)h._fl=0;
+  // 2) headlights switch on and the light takes the screen
+  const L_=sm((k-.28)/.11),Lout=sm((k-.41)/.1),Fl=$('#hFlash'),on=sm((k-.24)/.04);
+  const HL={FOR5608:[[.36,.52],[.04,.47]],LEX1873:[[.39,.53],[.02,.45]],HON4500:[[.34,.6],[.03,.55]],JEE7493:[[.57,.43],[.86,.4]],TOY5201:[[.22,.49],[.02,.46]]}[FEAT[hi].id]||[[.3,.5],[.05,.5]];
+  const R=C.getBoundingClientRect(),hr=$('#hero').getBoundingClientRect();
+  HL.forEach(([fx,fy],n)=>{Fl.style.setProperty('--x'+(n+1),(R.left-hr.left+fx*R.width)+'px');Fl.style.setProperty('--y'+(n+1),(R.top-hr.top+fy*R.height)+'px')});
+  Fl.style.opacity=on*(1-Lout);Fl.style.setProperty('--r',(18+L_*L_*Math.max(innerWidth,innerHeight)*1.6)+'px');
+  const st=$('.h-flare');st.style.top=(R.top-hr.top+HL[0][1]*R.height)+'px';st.style.opacity=on*(1-L_);
+  $('#hGlow').style.opacity=sm((k-.18)/.08);
   // 3) it flies past the camera, the portal opens
-  h.style.opacity=String(1-sm((k-.34)/.16));
-  const q=sm((k-.42)/.22);p.style.opacity=q;p.classList.toggle('on',q>0.02);
+  h.style.opacity=String(1-sm((k-.4)/.08));
+  const q=sm((k-.42)/.18);p.style.opacity=q;p.classList.toggle('on',q>0.02);
   $('.p-car').style.transform=`scale(${.82+q*.18})`;
   $('#nav').classList.toggle('solid',k>.45||scrollY>sec.offsetHeight-innerHeight*1.2)}
 addEventListener('scroll',()=>{if(!inRaf)inRaf=requestAnimationFrame(intro)},{passive:true});addEventListener('resize',intro);
