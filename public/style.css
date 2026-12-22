@@ -413,3 +413,4 @@ footer p{font-size:12px;letter-spacing:.12em;margin-top:6px}
 .h-glow{transition:none;width:9%}
 
 .h-flare{z-index:7;height:3px;background:linear-gradient(90deg,transparent,rgba(160,210,255,.0) 10%,rgba(200,230,255,.9) 50%,rgba(160,210,255,0) 90%,transparent);filter:blur(1.5px)}
+.d-desc{font-size:14px;line-height:1.6;color:#b9b7ae;margin:10px 0 4px}
