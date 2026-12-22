@@ -2,7 +2,7 @@
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const INV=(window.ESTOQUE||[]).filter(c=>c.n>0&&c.p>0).map(c=>({...c,name:`${c.y} ${c.mk} ${c.md}`}));
-const PHONE='+14073600617', PRE='https://dwssecuredforms.dealercenter.net/CreditApplication/index/21623030?themecolor=8C8C8C&formtype=s&frameId=dws_frame_0&standalone=true';
+const PHONE='+14073600617', PRE='https://dwssecuredforms.dealercenter.net/creditapplication/index/21623030/?themecolor=8C8C8C&formtype=s&frameId=dws_frame_0&standalone=true';
 const FEAT=Object.keys(window.HERO||{}).map(id=>INV.find(c=>c.id===id)).filter(Boolean);
 const phN=(c,i)=>c.ph&&c.ph[i]!=null?c.ph[i]:String(i).padStart(2,'0');
 const ph0=c=>c.n?`img/g/${c.id}/${phN(c,0)}.webp`:'';
